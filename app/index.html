@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Midnight Garage Design Studio</title><link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#10141d"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="pwa.css"></head>
+<body>
+<header class="header">
+  <button id="homeBrand" class="brand" aria-label="Home"><img src="mg-logo.png" alt="Midnight Garage"></button>
+  <div class="brandText"><strong>DESIGN STUDIO</strong><small>iPHONE / iPAD · V3.4.1</small></div>
+  <button id="checkUpdate" class="updateBtn" aria-label="Check for Updates">↻</button>
+  <p id="updateStatus" class="updateStatus" aria-live="polite">Semakan update automatik</p>
+</header>
+<main>
+  <section id="home" class="screen">
+    <div class="hero"><h1>Pilih sistem</h1><p>Tool design Midnight Garage untuk iPhone, iPad dan browser.</p></div>
+    <div class="toolGrid">
+      <button class="tool coral" data-page="logo"><div class="cardArt artNumber"><span>10</span><i>◆</i></div><div class="toolText"><h2>Font Logo Builder</h2><p>Tambah logo pada nombor jersey dan jana TTF transparent.</p><small>TTF / OTF + SVG</small><span class="go">Buka tool <b>→</b></span></div></button>
+      <button class="tool gold" data-page="vector"><div class="cardArt artVector"><span>A</span><i></i><i></i><i></i></div><div class="toolText"><h2>Vector to TTF</h2><p>Tukar artwork huruf, nombor dan simbol kepada font.</p><small>SVG → TTF</small><span class="go">Buka tool <b>→</b></span></div></button>
+      <button id="certificateTool" class="tool gold"><div class="cardArt artCertificate"><div class="certSheet"><span>SIJIL</span><i></i><b>Nama</b><i></i><small>✦</small></div></div><div class="toolText"><h2>Bulk Certificate Generator</h2><p>Masukkan nama dan IC secara pukal, eksport sijil ke PDF.</p><small>PDF · Excel · CSV</small><span class="go">Buka tool <b>→</b></span></div></button>
+      <button class="tool teal" data-page="pantone"><div class="cardArt artPantone"><div><i></i><i></i><i></i><i></i><i></i></div><span>186 C <b>#C8102E</b></span></div><div class="toolText"><h2>Pantone Finder</h2><p>Cari 4,679 kod warna dan eksport swatch untuk design.</p><small>HEX · RGB · CMYK · ASE</small><span class="go">Buka tool <b>→</b></span></div></button>
+    </div>
+    <p class="offline"><span></span> Offline selepas pemasangan pertama selesai</p>
+  <button id="pwaInstall" class="secondary">Pasang pada iPhone / iPad</button><p id="pwaOfflineNote">Memuatkan enjin pertama kali dengan internet.</p></section>
+  <section id="logo" class="screen" hidden>
+    <div class="pageTitle"><button class="back" data-page="home">← Home</button><h1>Font Logo Builder</h1></div><button id="fontNewJob" class="secondary full">New Job / Reset All</button>
+    <div class="panel"><h2>Font &amp; logo</h2>
+      <label>Font asal · TTF / OTF</label><button id="fontPick" class="fileButton">Pilih font <span id="fontName">Tiada fail</span></button>
+      <label>Logo vektor · SVG solid</label><button id="logoPick" class="fileButton">Pilih logo <span id="logoName">Tiada fail</span></button>
+      <button id="fontLoad" class="primary">Load &amp; auto preview</button>
+    </div>
+    <div class="panel"><div class="panelHead"><h2>Preview 0–9</h2><span id="fontFit" class="muted">Belum dimuatkan</span></div>
+      <div class="colors"><label>Warna nombor <input id="fontColor" type="color" value="#121212"></label><label>Background <input id="fontBg" type="color" value="#f3ae2e"></label></div>
+      <div id="digitGrid" class="digitGrid"></div>
+      <div class="panelHead"><h3>Digit <span id="selectedDigit">0</span></h3><span class="muted">Klik digit untuk laras</span></div>
+      <div class="adjust"><button data-adjust="left" aria-label="Kiri">←</button><button data-adjust="right" aria-label="Kanan">→</button><button data-adjust="up" aria-label="Atas">↑</button><button data-adjust="down" aria-label="Bawah">↓</button><button data-adjust="minus">−</button><button data-adjust="plus">+</button></div>
+      <div class="row"><button data-adjust="centre">Centre</button><button data-adjust="centre_all">Centre All</button><button data-adjust="reset">Reset digit</button></div>
+    </div>
+    <div class="panel"><h2>Saiz dan kedudukan</h2><div class="fieldGrid">
+      <label>Lebar logo (%)<input id="logoWidth" type="number" min="3" max="35" step=".5" value="11.2"></label>
+      <label>Jarak bawah (%)<input id="logoBottom" type="number" min="0" max="15" step=".2" value=".7"></label></div>
+      <button data-adjust="auto" class="secondary full">Auto susun semua nombor</button>
+    </div>
+    <div class="panel"><h2>Jana font</h2><label>Nama font baharu<input id="fontFamily" value="MG Custom" maxlength="70"></label>
+      <label class="check"><input id="fontPermission" type="checkbox"> Saya ada izin untuk ubah font dan logo.</label>
+      <p class="muted">Output: satu TTF transparent biasa, boleh tukar warna dalam Illustrator.</p>
+      <button id="fontExport" class="primary">Generate TTF</button>
+    </div>
+  </section>
+  <section id="vector" class="screen" hidden>
+    <div class="pageTitle"><button class="back" data-page="home">← Home</button><h1>Vector to TTF</h1></div><button id="vectorNewJob" class="secondary full">New Job / Reset All</button>
+    <div class="panel"><h2>Import artwork SVG</h2>
+      <button id="folderPick" class="primary">Import folder SVG</button>
+      <button id="multiPick" class="secondary full">Pilih beberapa SVG</button>
+      <p class="muted">Nama fail: A.svg, 1.svg, U+0061.svg. Untuk nama fail lain, map satu aksara sendiri.</p>
+      <label>Aksara / Unicode<input id="mapLabel" placeholder="A atau U+0041" maxlength="12"></label><button id="singlePick" class="secondary full">Tambah satu SVG + aksara</button>
+      <button id="template" class="secondary full">↓ Download Illustrator Template</button>
+    </div>
+    <div class="panel"><div class="panelHead"><h2>Glyph mapping <span id="vectorCount" class="count">0</span></h2><button id="vectorClear" class="small danger">Clear all</button></div>
+      <div id="vectorRows" class="mapping"><p class="muted">Belum ada SVG.</p></div><p id="mappingIssues" class="muted"></p>
+    </div>
+    <div class="panel"><h2>Ukuran &amp; spacing</h2>
+      <label>Trim artwork<select id="trimMode"><option value="Artboard">Artboard (No Trim)</option><option>Trim Horizontal</option><option>Trim Vertical</option><option value="Fit">Trim All (Fit)</option></select></label>
+      <div class="fieldGrid"><label>Baseline (%)<input id="baseline" type="number" value="80" min="5" max="98"></label><label>Tinggi glyph<input id="height" type="number" value="700" min="50" max="950"></label><label>Spacing (−500 hingga 500)<input id="spacing" type="number" value="0" min="-500" max="500" step="5"></label><label>Lebar space<input id="space" type="number" value="250" min="30" max="1500"></label></div>
+      <button id="spacingReset" class="small">Reset spacing 0</button><p class="muted">Spacing negatif = lebih rapat. Trim All sesuai untuk nombor jersey yang sama tinggi.</p>
+      <label>Nama font<input id="vectorFamily" value="MG Custom Vector" maxlength="70"></label>
+      <label>Preview text<input id="previewText" value="ABC 012" maxlength="100"></label>
+      <button id="vectorPreview" class="secondary full">Build preview</button><div class="vectorPreview"><img id="glyphImage" hidden alt="Preview font TTF"><span id="previewEmpty">Import SVG untuk preview.</span></div>
+      <label class="check"><input id="vectorPermission" type="checkbox"> Artwork milik saya / saya ada izin.</label>
+      <button id="vectorExport" class="primary">Generate TTF</button>
+    </div>
+  </section>
+  <section id="pantone" class="screen" hidden>
+    <div class="pageTitle"><button class="back" data-page="home">← Home</button><h1>Pantone Finder</h1></div>
+    <div class="panel searchPanel"><label for="query">Kod warna / nama</label><div class="row"><input id="query" type="search" placeholder="Contoh: 186 C atau Classic Blue" autocomplete="off"><button id="clearSearch" class="small">Clear</button></div>
+      <div id="kinds" class="segments"><button data-kind="ALL" class="active">Semua</button><button data-kind="C">Coated (C)</button><button data-kind="TCX">TCX</button></div>
+      <div class="panelHead"><span id="resultCount" class="muted">4,679 warna</span><button id="exportResults" class="small">Export hasil ASE</button></div>
+    </div>
+    <div id="swatches" class="swatches"></div><div class="pagination"><button id="prevPage">←</button><span id="pageText">1</span><button id="nextPage">→</button></div>
+    <p class="muted footnote">HEX daripada katalog asal. RGB dikira daripada HEX; CMYK anggaran tanpa profil ICC. ASE ialah swatch RGB proses. Semak warna fizikal sebelum printing.</p>
+  </section>
+</main>
+<div id="modal" class="overlay" hidden><div class="modalBox" role="dialog" aria-modal="true"><div id="modalBody"></div><div id="modalActions"></div></div></div>
+<div id="busy" class="busy" hidden><div><span class="spinner"></span><strong id="busyText">Sedang memproses…</strong></div></div>
+<div id="toast" class="toast" aria-live="polite" hidden></div>
+<script src="bridge.js"></script><script src="app.js"></script>
+</body></html>

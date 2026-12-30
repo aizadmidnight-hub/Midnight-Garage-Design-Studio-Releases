@@ -1,0 +1,5 @@
+Midnight Garage Design Studio - runtime notices
+Pyodide 0.27.7 (MPL-2.0): https://github.com/pyodide/pyodide/tree/0.27.7
+CPython and bundled package licenses are in the corresponding upstream projects and wheel metadata.
+PDF.js 4.10.38 (Apache-2.0): see pdfjs/LICENSE, https://github.com/mozilla/pdf.js
+Inter font (SIL OFL): license is included in engine.zip.
